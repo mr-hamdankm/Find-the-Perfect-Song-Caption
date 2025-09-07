@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Caption and Song Generator</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h1 class="hero-title">Find the Perfect Song & Caption</h1>
+                <p class="hero-subtitle">Upload your photo, tell us your mood, and let AI create the perfect caption and song pairing for your moment</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Form Section -->
+            <div class="form-card">
+                <div class="form-grid">
+                    <!-- Photo Upload -->
+                    <div class="photo-section">
+                        <label class="form-label">Upload Your Photo</label>
+                        <div class="photo-upload-area" id="photoUploadArea">
+                            <input type="file" id="photoInput" accept="image/*" class="photo-input">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <p class="upload-text">Click to upload</p>
+                                <p class="upload-subtext">PNG, JPG up to 10MB</p>
+                            </div>
+                            <div class="photo-preview" id="photoPreview">
+                                <img id="previewImage" alt="Preview">
+                                <div class="photo-overlay">
+                                    <span class="change-photo-text">Change Photo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="form-fields">
+                        <div class="field-group">
+                            <label class="form-label" for="ageInput">Your Age</label>
+                            <input type="number" id="ageInput" class="form-input" placeholder="Enter your age" min="1" max="120">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="form-label" for="moodSelect">Your Mood</label>
+                            <select id="moodSelect" class="form-select">
+                                <option value="">Select your mood</option>
+                                <option value="Happy">Happy</option>
+                                <option value="Sad">Sad</option>
+                                <option value="Romantic">Romantic</option>
+                                <option value="Chill">Chill</option>
+                                <option value="Party">Party</option>
+                                <option value="Motivational">Motivational</option>
+                                <!-- <option value="Nostalgic">Nostalgic</option>
+                                <option value="Adventurous">Adventurous</option>
+                                <option value="Peaceful">Peaceful</option>
+                                <option value="Energetic">Energetic</option> -->
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="form-label" for="languageSelect">Song Language</label>
+                            <select id="languageSelect" class="form-select">
+                                <option value="">Select language</option>
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Malayalam">Malayalam</option>
+                                <!-- <option value="Tamil">Tamil</option> -->
+                                <!-- <option value="Spanish">Spanish</option>
+                                <option value="French">French</option>
+                                <option value="Portuguese">Portuguese</option>
+                                <option value="Korean">Korean</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="German">German</option> -->
+                            </select>
+                        </div>
+
+                        <button id="generateBtn" class="generate-btn" disabled>
+                            <i class="fas fa-sparkles"></i>
+                            <span class="btn-text">Generate Results</span>
+                            <div class="loading-spinner" id="loadingSpinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2 class="results-title">
+                            <i class="fas fa-sparkles"></i>
+                            Your Perfect Match
+                        </h2>
+                    </div>
+
+                    <div class="results-content">
+                        <div class="results-grid">
+                            <!-- Results Info -->
+                            <div class="results-info">
+                                <!-- Caption -->
+                                <div class="result-item caption-result">
+                                    <h3 class="result-title">
+                                        <i class="fas fa-copy"></i>
+                                        Perfect Caption
+                                    </h3>
+                                    <p class="caption-text" id="captionText"></p>
+                                    <button class="copy-btn" id="copyBtn">
+                                        <i class="fas fa-copy" id="copyIcon"></i>
+                                        <span id="copyText">Copy Caption</span>
+                                    </button>
+                                </div>
+
+                                <!-- Song -->
+                                <div class="result-item song-result">
+                                    <h3 class="result-title">
+                                        <i class="fas fa-music"></i>
+                                        Perfect Song
+                                    </h3>
+                                    <div class="song-info">
+                                        <p class="song-title" id="songTitle"></p>
+                                        <p class="song-artist" id="songArtist"></p>
+                                        <div class="coming-soon">
+                                            🎵 Coming soon: Spotify & YouTube links
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Photo Display -->
+                            <div class="photo-display">
+                                <h3 class="result-title">Your Photo</h3>
+                                <div class="result-photo">
+                                    <img id="resultPhoto" alt="Your uploaded photo">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
